@@ -1,4 +1,6 @@
-# Fishing Firm (Версия А)
+
+# Fishing Firm
+feature/conflict-b
 
 Информационная система учёта рейсов катеров.
 
