@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>Мои рейсы</h2>
+    <a href="/logout">Выйти</a> | <a href="/docs">API</a>
+    <hr>
+    
+    <h3>Создать рейс</h3>
+    <form method="post" action="/trip/create">
+        <select name="vessel_id">
+            {% for v in vessels %}
+            <option value="{{ v.id }}">{{ v.name }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">В путь!</button>
+    </form>
+
+    <h3>Список рейсов</h3>
+    <ul>
+        {% for t in trips %}
+        <li>
+            Рейс #{{ t.id }} ({{ t.vessel.name }}) - Статус: {{ t.status }} - Вес: {{ t.total_weight }} кг
+            {% if t.status == "active" %}
+            <form method="post" action="/trip/close/{{ t.id }}" style="display:inline;">
+                <button type="submit">Закрыть рейс</button>
+            </form>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
